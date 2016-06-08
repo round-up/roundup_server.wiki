@@ -25,6 +25,7 @@ Welcome to the roundup_server wiki!
     - user_phone_number(false)
     - user_profile_image(false)
     - user_cover(false)
+
 |content|request type| url structure|data fields or details|
 |:-----:|:----------:|:-----------:|:-----------:|
 |User create|POST|http://url:8000/api_v1/user/|see the data fields|
