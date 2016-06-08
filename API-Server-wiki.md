@@ -13,3 +13,9 @@ Welcome to the roundup_server wiki!
 |Delete One|DELETE|http://url:8000/api_v1/[name]/[id]|
 |Update One|PUT|http://url:8000/api_v1/[name]/[id]|
 |Insert One|POST|http://url:8000/api_v1/[name]|
+
+#### User Related
+(false : required false)
+|content|request type| url structure|data fields|
+|:-----:|:----------:|:-----------:|:-----------:|
+|User create|POST|http://url:8000/api_v1/user/|email, password, user_name, user_birth, user_gender, user_phone_number(false), user_profile_image(false), user_cover(false)|
