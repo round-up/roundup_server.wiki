@@ -30,7 +30,7 @@ Welcome to the roundup_server wiki!
     - user_profile_image(false)
     - user_cover(false)
 
-|content|request type| url structure|data fields or details|
+|content|request type| url structure|details|
 |:-----:|:----------:|:-----------:|:-----------:|
 |User create|POST|http://url:8000/api_v1/user/|see the data fields|
 |User After creation..|POST, GET, DELETE|http://url:8000/api_v1/user/(email)/| get: get information, post: update information, delete: delete user information|
@@ -52,3 +52,7 @@ Welcome to the roundup_server wiki!
     - group_logo (false)
     - group_cover (false)
     - group_recruit_state
+
+|content|request type| url structure|details|
+|:-----:|:----------:|:-----------:|:-----------:|
+|Add new group| POST | http://url:8000/api_v1/group/ | see the data fields |
