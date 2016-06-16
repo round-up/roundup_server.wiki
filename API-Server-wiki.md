@@ -18,6 +18,8 @@ Welcome to the roundup_server wiki!
 |Update One|PUT|http://url:8000/api_v1/[name]/[id]|
 |Insert One|POST|http://url:8000/api_v1/[name]|
 
+---
+
 #### User Related
 - false : required false
 - Data Fields : 
@@ -36,21 +38,23 @@ Welcome to the roundup_server wiki!
 |User After creation..|POST, GET, DELETE|http://url:8000/api_v1/user/(email)/| get: get information, post: update information, delete: delete user information|
 |User Password Check|GET|http://url:8000/api_v1/user/check/| datafields : (email, password), return example : {"result": true}|
 
+---
+
 #### Group
 
 - false : required false
 - Data Fields : 
-	- id (pk)
-    - group_leader_email (fk, User)
-    - group_belong
-    - group_name
-    - group_start_date
-    - group_place
-    - group_description (blank)
-    - group_category (blank)
-    - group_logo (false)
-    - group_cover (false)
-    - group_recruit_state
+	- id (pk) (int)
+	- group_leader_email (fk, User) (String)
+	- group_belong (String)
+	- group_name (String)
+	- group_start_date (String) (yyyy-MM-dd)
+	- group_place (String)
+	- group_description (blank) (String)
+	- group_category (blank) (String)
+	- group_logo (false) (String)
+	- group_cover (false) (String)
+	- group_recruit_state (boolean)
 
 |content|request type| url structure|details|
 |:-----:|:----------:|:-----------:|:-----------:|
@@ -61,15 +65,17 @@ Welcome to the roundup_server wiki!
 |get group list by user|  POST | http://url:8000/api_v1/user/group/(email)/ ||
 
 
+---
+
 ### Group User
 
 - 그룹에 가입된 유저 정보
 - fields :
-	- id (pk)	
-	- group_id
-	- email
-	- group_user_level
-	- group_gisoo
+	- id (pk)	(int)
+	- group_id (int)
+	- email (String)
+	- group_user_level (int)
+	- group_gisoo (int)
 
 |content|request type| url structure|details|
 |:-----:|:----------:|:-----------:|:-----------:|
@@ -80,28 +86,65 @@ Welcome to the roundup_server wiki!
 |delete group user | DELETE | http://url:8000/api_v1/group_user/(pk)/||
 
 
+---
+
 ### Group User Level
 
 - 그룹원들의 직책 관련
 - fields :
-	- id (pk)
-	- group_id
-	- level_title
-	- objects
+	- id (pk) (int)
+	- group_id (int)
+	- level_title (String)
 	
 |content|request type| url structure|details|
 |:-----:|:----------:|:-----------:|:-----------:|
 |get all user level in the group| GET | HOME/group_user_level/ | |
 |create new group user level | POST | HOME/group_user_level/ ||
-|update group user level | PUT | HOME/group_user_level/(pk)||
-|delete group user level | DELETE | HOME/group_user_level/(pk) ||
+|update group user level | PUT | HOME/group_user_level/(pk)/||
+|delete group user level | DELETE | HOME/group_user_level/(pk)/||
 
+---
 
 ### Feed
 
 - fields :
-	- id (pk)
-	- group_id
-	- email
-	- feed_type
-	- feed_title (
+	- id (pk) (int)
+	- group_id (int)
+	- email (String)
+	- feed_type (String) (session or normal)
+	- feed_title (String)
+	- feed_date (String) (yyyy-MM-dd HH:mm:ss)
+	- feed_content (String)
+	- feed_access_modifier (int)
+	- feed_tags (String)
+	
+|content|request type| url structure|details|
+|:-----:|:----------:|:-----------:|:-----------:|
+|Create new feed|POST|HOME/group_feed/||
+|Update feed|PUT|HOME/group_feed/(pk)/||
+|Delete feed|DELETE|HOME/group_feed/(pk)/||
+|Get Home Feeds|GET|HOME/home_feed/|request field = email|
+
+---
+
+### Feed Externals
+
+1. Feed Comment
+	- fields :
+		- id (pk) (int)
+		- feed_id (int)
+		- email (String)
+		- comment_title (String)
+		- comment_content (String)
+		- comment_date (Stirng) (yyyy-MM-dd HH:mm:ss)
+		
+|content|request type| url structure|details|
+|:-----:|:----------:|:-----------:|:-----------:|
+|Add comment|POST|HOME/feed_comment/||
+|Get comments of the feed|GET|HOME/feed_comment/||
+|Update comment|PUT|HOME/feed_comment/(pk)/||
+|Delete comment|DELETE|HOME/feed_comment/(pk)/||
+
+
+2. Feed Like
+3. Feed Image
