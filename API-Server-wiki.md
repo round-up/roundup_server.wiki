@@ -117,6 +117,8 @@ Welcome to the roundup_server wiki!
 	- feed_content (String)
 	- feed_access_modifier (int)
 	- feed_tags (String)
+	- externals (image_list, comment_list, like_list : list type) (field는 아래 Feed Externals 참조)
+- create new feed에 이미지 추가시 'image_list' 필드에 리스트 형식으로 데이터 삽입
 	
 |content|request type| url structure|details|
 |:-----:|:----------:|:-----------:|:-----------:|
@@ -125,11 +127,14 @@ Welcome to the roundup_server wiki!
 |Delete feed|DELETE|HOME/group_feed/(pk)/||
 |Get Home Feeds|GET|HOME/home_feed/|request field = email|
 
+- Home Feed Structure : 
+	- {'normal':[list of normal feeds], 'session': [list of session feeds]}
+
 ---
 
 ### Feed Externals
 
-1. Feed Comment
+- Feed Comment
 	- fields :
 		- id (pk) (int)
 		- feed_id (int)
@@ -145,6 +150,23 @@ Welcome to the roundup_server wiki!
 |Update comment|PUT|HOME/feed_comment/(pk)/||
 |Delete comment|DELETE|HOME/feed_comment/(pk)/||
 
+- Feed Like
+	- fields :
+		- id (pk) (int)
+		- feed_id (int)
+		- email (String)
+		- like_date (String) (yyyy-MM-dd HH:mm:ss)
 
-2. Feed Like
-3. Feed Image
+
+|content|request type| url structure|details|
+|:-----:|:----------:|:-----------:|:-----------:|
+|Add like|POST|HOME/feed_like/||
+|Get Like Count|GET|HOME/feed_like/||
+|Get Likes by Feed Id|GET|HOME/feed_like/(feed_id)/||
+|Delete Like|DELETE|HOME/feed_like/(pk)/||
+
+- Feed Image
+	- fields:
+		- id (pk) (int)
+		- feed_id (int)
+		- feed_image (String) 
