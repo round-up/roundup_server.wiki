@@ -27,7 +27,7 @@ Welcome to the roundup_server wiki!
     - password : String 
     - user_name : String
     - user_birth : String (yyyy-MM-dd)
-    - user_gender : boolean
+    - user_gender : boolean (True : man, False : woman)
     - user_phone_number(false) : String
     - user_profile_image(false) : String
     - user_cover(false) : String
